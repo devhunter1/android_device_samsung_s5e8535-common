@@ -44,12 +44,12 @@ dalvik.vm.dex2oat64.enabled=true
 
 ## Display
 debug.sf.use_phase_offsets_as_durations=1
-debug.sf.late.sf.duration=16666666
-debug.sf.late.app.duration=16666666
-debug.sf.early.sf.duration=16666666
-debug.sf.early.app.duration=16666666
-debug.sf.earlyGl.sf.duration=16666666
-debug.sf.earlyGl.app.duration=16666666
+debug.sf.late.sf.duration=10500000
+debug.sf.late.app.duration=16600000
+debug.sf.early.sf.duration=16600000
+debug.sf.early.app.duration=16600000
+debug.sf.earlyGl.sf.duration=16600000
+debug.sf.earlyGl.app.duration=16600000
 debug.sf.show_refresh_rate_overlay_render_rate=true
 persist.sys.sf.color_saturation=1.0
 ro.surface_flinger.running_without_sync_framework=false
