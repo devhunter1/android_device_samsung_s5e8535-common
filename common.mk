@@ -68,7 +68,7 @@ $(call soong_config_set,samsungAudioVars,soundbooster_dsp_library,//vendor/samsu
 
 # Bluetooth
 PRODUCT_PACKAGES += \
-    android.hardware.bluetooth@1.1-service \
+    android.hardware.bluetooth-service.samsung \
     libbt-vendor \
     bt_did.slsi.conf
 
