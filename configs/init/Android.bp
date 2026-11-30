@@ -1,0 +1,43 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+genrule {
+    name: "gen_fstab_s5e8535.recovery",
+    srcs: ["fstab.s5e8535.in"],
+    cmd: `grep -Ev 'efs|product|system_|vbmeta|vendor' $(in) |
+          sed -E 's/,?\w*mount,?|,fileencryption.*|recoveryonly,//g' |
+          sed 's/,inlinecrypt/            /' |
+          sed 's/recoveryonly/defaults/g' > $(out)`,
+    out: ["recovery.fstab"],
+}
+
+genrule {
+    name: "gen_fstab_s5e8535.vendor",
+    srcs: ["fstab.s5e8535.in"],
+    cmd: "grep -Ev ' first_stage_mount|recoveryonly' $(in) > $(out)",
+    out: ["fstab.s5e8535"],
+}
+
+genrule {
+    name: "gen_fstab_s5e8535.vendor_ramdisk",
+    srcs: ["fstab.s5e8535.in"],
+    cmd: "grep -E '#|first_stage_mount' $(in) > $(out)",
+    out: ["fstab.s5e8535"],
+}
+
+prebuilt_etc {
+    name: "fstab.s5e8535.vendor",
+    src: ":gen_fstab_s5e8535.vendor",
+    filename: "fstab.s5e8535",
+    vendor: true,
+}
+
+prebuilt_root {
+    name: "fstab.s5e8535.vendor_ramdisk",
+    src: ":gen_fstab_s5e8535.vendor_ramdisk",
+    filename: "fstab.s5e8535",
+    vendor_ramdisk: true,
+    install_in_root: true,
+}
